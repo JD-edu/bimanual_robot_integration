@@ -1,0 +1,7 @@
+bimanual_ws/build/
+bimanual_ws/install/
+bimanual_ws/log/
+bimanual_ws/vendor/
+.venv_ros/
+__pycache__/
+*.pyc

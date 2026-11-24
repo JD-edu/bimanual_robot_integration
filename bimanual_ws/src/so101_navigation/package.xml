@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_navigation</name>
+  <version>0.1.0</version>
+  <description>Cartographer mapping configuration for the SO101 mobile robot</description>
+  <maintainer email="robo@example.com">robo</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>cartographer_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>so101_mujoco_bridge</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

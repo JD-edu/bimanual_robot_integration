@@ -1,0 +1,502 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="so101_mobile">
+  <compiler angle="radian" meshdir="meshes" />
+  <asset>
+    <mesh name="base_motor_holder_so101_v1" content_type="model/stl" file="base_motor_holder_so101_v1.stl" />
+    <mesh name="base_so101_v2" content_type="model/stl" file="base_so101_v2.stl" />
+    <mesh name="sts3215_03a_v1" content_type="model/stl" file="sts3215_03a_v1.stl" />
+    <mesh name="waveshare_mounting_plate_so101_v2" content_type="model/stl" file="waveshare_mounting_plate_so101_v2.stl" />
+    <mesh name="motor_holder_so101_base_v1" content_type="model/stl" file="motor_holder_so101_base_v1.stl" />
+    <mesh name="rotation_pitch_so101_v1" content_type="model/stl" file="rotation_pitch_so101_v1.stl" />
+    <mesh name="upper_arm_so101_v1" content_type="model/stl" file="upper_arm_so101_v1.stl" />
+    <mesh name="under_arm_so101_v1" content_type="model/stl" file="under_arm_so101_v1.stl" />
+    <mesh name="motor_holder_so101_wrist_v1" content_type="model/stl" file="motor_holder_so101_wrist_v1.stl" />
+    <mesh name="sts3215_03a_no_horn_v1" content_type="model/stl" file="sts3215_03a_no_horn_v1.stl" />
+    <mesh name="wrist_roll_pitch_so101_v2" content_type="model/stl" file="wrist_roll_pitch_so101_v2.stl" />
+    <mesh name="wrist_roll_follower_so101_v1" content_type="model/stl" file="wrist_roll_follower_so101_v1.stl" />
+    <mesh name="moving_jaw_so101_v1" content_type="model/stl" file="moving_jaw_so101_v1.stl" />
+  </asset>
+  <worldbody>
+    <body name="mobile_base" pos="0.08 0 0">
+      <freejoint name="mobile_free_joint" />
+      <body name="base_footprint">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+        <body name="base_link" pos="-0.08 0 0.035">
+          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+          <body name="top_offset_link" pos="0.18 -0.14 0.615">
+            <inertial pos="0 0 0" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+          </body>
+          <body name="chassis" pos="0.08 0 0.315">
+            <inertial pos="0 0 0" mass="6" diaginertia="0.006 0.006 0.006" />
+            <body name="frame_post_front_left" pos="0.14 0.19 0">
+              <inertial pos="0 0 0" mass="0.08" diaginertia="0.00224533 0.00224533 5.33333e-06" />
+              <geom size="0.01 0.01 0.29" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.01 0.29" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_post_front_right" pos="0.14 -0.19 0">
+              <inertial pos="0 0 0" mass="0.08" diaginertia="0.00224533 0.00224533 5.33333e-06" />
+              <geom size="0.01 0.01 0.29" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.01 0.29" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_post_rear_left" pos="-0.14 0.19 0">
+              <inertial pos="0 0 0" mass="0.08" diaginertia="0.00224533 0.00224533 5.33333e-06" />
+              <geom size="0.01 0.01 0.29" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.01 0.29" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_post_rear_right" pos="-0.14 -0.19 0">
+              <inertial pos="0 0 0" mass="0.08" diaginertia="0.00224533 0.00224533 5.33333e-06" />
+              <geom size="0.01 0.01 0.29" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.01 0.29" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_lower_left" pos="0 0.19 -0.29">
+              <inertial pos="0 0 0" quat="0.5 0.5 0.5 0.5" mass="0.06" diaginertia="0.000452 0.000452 4e-06" />
+              <geom size="0.15 0.01 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.01 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_lower_right" pos="0 -0.19 -0.29">
+              <inertial pos="0 0 0" quat="0.5 0.5 0.5 0.5" mass="0.06" diaginertia="0.000452 0.000452 4e-06" />
+              <geom size="0.15 0.01 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.01 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_lower_front" pos="0.14 0 -0.29">
+              <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.06" diaginertia="0.000802 0.000802 4e-06" />
+              <geom size="0.01 0.2 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.2 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_lower_rear" pos="-0.14 0 -0.29">
+              <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.06" diaginertia="0.000802 0.000802 4e-06" />
+              <geom size="0.01 0.2 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.2 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_upper_left" pos="0 0.19 0.29">
+              <inertial pos="0 0 0" quat="0.5 0.5 0.5 0.5" mass="0.06" diaginertia="0.000452 0.000452 4e-06" />
+              <geom size="0.15 0.01 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.01 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_upper_right" pos="0 -0.19 0.29">
+              <inertial pos="0 0 0" quat="0.5 0.5 0.5 0.5" mass="0.06" diaginertia="0.000452 0.000452 4e-06" />
+              <geom size="0.15 0.01 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.01 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_upper_front" pos="0.14 0 0.29">
+              <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.06" diaginertia="0.000802 0.000802 4e-06" />
+              <geom size="0.01 0.2 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.2 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="frame_rail_upper_rear" pos="-0.14 0 0.29">
+              <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.06" diaginertia="0.000802 0.000802 4e-06" />
+              <geom size="0.01 0.2 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.01 0.2 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="arm_crossbar" pos="0 0.12 0.29">
+              <inertial pos="0 0 0" quat="0 0.707107 0 0.707107" mass="0.08" diaginertia="0.000604167 0.000602667 6.83333e-06" />
+              <geom size="0.15 0.0125 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.0125 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="sensor_crossbar" pos="0 0 -0.21">
+              <inertial pos="0 0 0" quat="0 0.707107 0 0.707107" mass="0.08" diaginertia="0.000604167 0.000602667 6.83333e-06" />
+              <geom size="0.15 0.0125 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.16 0.22 0.28 1" />
+              <geom size="0.15 0.0125 0.01" type="box" rgba="0.16 0.22 0.28 1" />
+            </body>
+            <body name="lower_ballast" pos="0 0 -0.2">
+              <inertial pos="0 0 0" mass="12" diaginertia="0.012 0.012 0.012" />
+            </body>
+            <body name="arm_base_link" pos="0 0.12 0.3024">
+              <inertial pos="0.0137179 -5.19711e-05 0.0334843" quat="0.420519 0.558762 0.57198 0.428704" mass="0.147" diaginertia="0.000136127 0.000131807 0.000113233" />
+              <geom pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.499998 0.5 0.500002 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="base_motor_holder_so101_v1" />
+              <geom pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="1 0.82 0.12 1" mesh="base_motor_holder_so101_v1" />
+              <geom pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.499998 0.5 0.500002 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="base_so101_v2" />
+              <geom pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="1 0.82 0.12 1" mesh="base_so101_v2" />
+              <geom pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+              <geom pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+              <geom pos="-0.0309827 -0.000199441 0.0474" quat="0.499998 0.5 0.500002 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="waveshare_mounting_plate_so101_v2" />
+              <geom pos="-0.0309827 -0.000199441 0.0474" quat="0.499998 0.5 0.500002 0.5" type="mesh" rgba="1 0.82 0.12 1" mesh="waveshare_mounting_plate_so101_v2" />
+              <body name="shoulder_link" pos="0.0388353 -8.97657e-09 0.0624" quat="1.76036e-12 1.32679e-06 -1 -1.32679e-06">
+                <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" quat="0.999865 0.00149563 0.0097084 0.0132043" mass="0.100006" diaginertia="8.37836e-05 8.10388e-05 2.39552e-05" />
+                <joint name="shoulder_pan" pos="0 0 0" axis="0 0 1" range="-1.91986 1.91986" actuatorfrcrange="-10 10" damping="1" />
+                <geom pos="-0.0303992 0.000422241 -0.0417" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                <geom pos="-0.0303992 0.000422241 -0.0417" quat="0.499998 0.5 0.5 -0.500002" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                <geom pos="-0.0675992 -0.000177759 0.0158499" quat="0.499998 0.5 -0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="motor_holder_so101_base_v1" />
+                <geom pos="-0.0675992 -0.000177759 0.0158499" quat="0.499998 0.5 -0.5 0.500002" type="mesh" rgba="1 0.82 0.12 1" mesh="motor_holder_so101_base_v1" />
+                <geom pos="0.0122008 2.22413e-05 0.0464" quat="0.707105 -0.707108 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="rotation_pitch_so101_v1" />
+                <geom pos="0.0122008 2.22413e-05 0.0464" quat="0.707105 -0.707108 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="rotation_pitch_so101_v1" />
+                <body name="upper_arm_link" pos="-0.0303992 -0.0182778 -0.0542" quat="0.499998 -0.5 -0.5 -0.500002">
+                  <inertial pos="-0.0898471 -0.00838224 0.0184089" quat="0.453195 0.454063 0.541891 0.542951" mass="0.103" diaginertia="0.000150873 0.000142487 3.72451e-05" />
+                  <joint name="shoulder_lift" pos="0 0 0" axis="0 0 1" range="-1.74533 1.74533" actuatorfrcrange="-10 10" damping="1" />
+                  <geom pos="-0.11257 -0.0155 0.0187" quat="9.38184e-07 -0.707105 0.707108 -9.38187e-07" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                  <geom pos="-0.11257 -0.0155 0.0187" quat="9.38184e-07 -0.707105 0.707108 -9.38187e-07" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                  <geom pos="-0.065085 0.012 0.0182" quat="1.32679e-06 1 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="upper_arm_so101_v1" />
+                  <geom pos="-0.065085 0.012 0.0182" quat="1.32679e-06 1 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="upper_arm_so101_v1" />
+                  <body name="lower_arm_link" pos="-0.11257 -0.028 0" quat="0.707105 0 0 0.707108">
+                    <inertial pos="-0.0980701 0.00324376 0.0182831" quat="0.510729 0.517006 0.487966 0.483477" mass="0.104" diaginertia="0.000160262 0.000145304 2.83125e-05" />
+                    <joint name="elbow_flex" pos="0 0 0" axis="0 0 1" range="-1.69 1.69" actuatorfrcrange="-10 10" damping="1" />
+                    <geom pos="-0.0648499 -0.032 0.0182" quat="1.32679e-06 1 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="under_arm_so101_v1" />
+                    <geom pos="-0.0648499 -0.032 0.0182" quat="1.32679e-06 1 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="under_arm_so101_v1" />
+                    <geom pos="-0.0648499 -0.032 0.018" quat="1.32679e-06 -1 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="motor_holder_so101_wrist_v1" />
+                    <geom pos="-0.0648499 -0.032 0.018" quat="1.32679e-06 -1 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="motor_holder_so101_wrist_v1" />
+                    <geom pos="-0.1224 0.0052 0.0187" quat="1.76034e-12 -1.32679e-06 1 -1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                    <geom pos="-0.1224 0.0052 0.0187" quat="1.76034e-12 -1.32679e-06 1 -1.32679e-06" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                    <body name="wrist_link" pos="-0.1349 0.0052 0" quat="0.707105 0 0 -0.707108">
+                      <inertial pos="-0.000103312 -0.0386143 0.0281156" quat="0.967143 0.254226 0.00162226 -0.000146307" mass="0.079" diaginertia="3.68265e-05 2.74474e-05 1.89434e-05" />
+                      <joint name="wrist_flex" pos="0 0 0" axis="0 0 1" range="-1.65806 1.65806" actuatorfrcrange="-10 10" damping="1" />
+                      <geom pos="0 -0.0424 0.0306" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_no_horn_v1" />
+                      <geom pos="0 -0.0424 0.0306" quat="0.499998 0.5 0.5 -0.500002" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_no_horn_v1" />
+                      <geom pos="0 -0.028 0.0181" quat="0.499998 -0.5 -0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="wrist_roll_pitch_so101_v2" />
+                      <geom pos="0 -0.028 0.0181" quat="0.499998 -0.5 -0.5 -0.500002" type="mesh" rgba="1 0.82 0.12 1" mesh="wrist_roll_pitch_so101_v2" />
+                      <body name="gripper_link" pos="0 -0.0611 0.0181" quat="0.0172101 -0.0172081 0.706899 0.706896">
+                        <inertial pos="0.000213627 0.000245138 -0.025187" quat="0.600717 0.355993 0.35863 0.61951" mass="0.087" diaginertia="4.33735e-05 3.77229e-05 2.42839e-05" />
+                        <joint name="wrist_roll" pos="0 0 0" axis="0 0 1" range="-2.74385 2.84121" actuatorfrcrange="-10 10" damping="1" />
+                        <geom pos="0.0077 0.0001 -0.0234" quat="0.707105 -0.707108 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                        <geom pos="0.0077 0.0001 -0.0234" quat="0.707105 -0.707108 0 0" type="mesh" rgba="0.1 0.1 0.1 1" mesh="sts3215_03a_v1" />
+                        <geom pos="0 -0.000218214 0.000949706" quat="1.32679e-06 -1 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="wrist_roll_follower_so101_v1" />
+                        <geom pos="0 -0.000218214 0.000949706" quat="1.32679e-06 -1 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="wrist_roll_follower_so101_v1" />
+                        <body name="gripper_frame_link" pos="-0.0079 -0.000218121 -0.0981274" quat="1.32679e-06 0 1 0">
+                          <inertial pos="0 0 0" mass="1e-09" diaginertia="0 0 0" />
+                        </body>
+                        <body name="moving_jaw_so101_v1_link" pos="0.0202 0.0188 -0.0234" quat="0.707105 0.707108 -1.85362e-08 1.85363e-08">
+                          <inertial pos="-0.00157495 -0.0300244 0.0192755" quat="0.695265 0.717965 -0.0245618 -0.0230097" mass="0.012" diaginertia="6.63582e-06 5.29092e-06 1.86523e-06" />
+                          <joint name="gripper" pos="0 0 0" axis="0 0 1" range="-0.174533 1.74533" actuatorfrcrange="-10 10" damping="1" />
+                          <geom pos="0 0 0.0189" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 0.82 0.12 1" mesh="moving_jaw_so101_v1" />
+                          <geom pos="0 0 0.0189" quat="1 0 0 0" type="mesh" rgba="1 0.82 0.12 1" mesh="moving_jaw_so101_v1" />
+                        </body>
+                        <body name="wrist_camera_link" pos="0 0 0.045">
+                          <inertial pos="0 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.025" diaginertia="3.85417e-06 3.38542e-06 2.13542e-06" />
+                          <geom size="0.0125 0.0175 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.08 0.08 0.08 1" />
+                          <geom size="0.0125 0.0175 0.01" type="box" rgba="0.08 0.08 0.08 1" />
+                          <camera name="wrist_camera" pos="0.016 0 0" xyaxes="0 -1 0 0 0 1" fovy="65" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="lidar_link" pos="0 0 -0.2">
+              <inertial pos="0 0 0" mass="0.15" diaginertia="0.00015 0.00015 0.00015" />
+              <geom size="0.035 0.0125" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.03 0.03 0.03 1" />
+              <geom size="0.035 0.0125" type="cylinder" rgba="0.03 0.03 0.03 1" />
+              <site name="lidar_ray_000" pos="0 0 0.014" quat="4.329780281177467e-17 0.7071067811865475 4.329780281177466e-17 -0.7071067811865476" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_001" pos="0 0 0.014" quat="0.01850989765926682 0.7068644733530207 0.018509897659266816 -0.7068644733530208" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_002" pos="0 0 0.014" quat="0.03700710955926811 0.7061377159181261 0.0370071095592681 -0.7061377159181262" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_003" pos="0 0 0.014" quat="0.055478958634923685 0.7049270069651072 0.05547895863492368 -0.7049270069651074" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_004" pos="0 0 0.014" quat="0.07391278520356671 0.7032331762534041 0.0739127852035667 -0.7032331762534042" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_005" pos="0 0 0.014" quat="0.09229595564125735 0.7010573846499778 0.09229595564125734 -0.7010573846499779" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_006" pos="0 0 0.014" quat="0.1106158710412372 0.6984011233337103 0.11061587104123717 -0.6984011233337104" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_007" pos="0 0 0.014" quat="0.1288599758485914 0.6952662127734242 0.1288599758485914 -0.6952662127734243" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_008" pos="0 0 0.014" quat="0.14701576646519857 0.6916548014802254 0.14701576646519854 -0.6916548014802255" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_009" pos="0 0 0.014" quat="0.16507079981907175 0.6875693645350205 0.16507079981907172 -0.6875693645350206" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_010" pos="0 0 0.014" quat="0.18301270189221933 0.6830127018922193 0.1830127018922193 -0.6830127018922194" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_011" pos="0 0 0.014" quat="0.20082917620117843 0.6779879364607868 0.2008291762011784 -0.6779879364607869" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_012" pos="0 0 0.014" quat="0.21850801222441057 0.6724985119639573 0.21850801222441055 -0.6724985119639574" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_013" pos="0 0 0.014" quat="0.23603709377078272 0.6665481905790779 0.2360370937707827 -0.666548190579078" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_014" pos="0 0 0.014" quat="0.2534044072834003 0.6601410503592005 0.25340440728340025 -0.6601410503592006" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_015" pos="0 0 0.014" quat="0.27059805007309856 0.6532814824381882 0.2705980500730985 -0.6532814824381883" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_016" pos="0 0 0.014" quat="0.28760623847595074 0.645974188021251 0.28760623847595074 -0.6459741880212511" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_017" pos="0 0 0.014" quat="0.3044173159292037 0.6382241751629746 0.3044173159292036 -0.6382241751629747" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_018" pos="0 0 0.014" quat="0.3210197609601031 0.6300367553350504 0.32101976096010304 -0.6300367553350504" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_019" pos="0 0 0.014" quat="0.33740219508213526 0.6214175397860577 0.3374021950821352 -0.6214175397860578" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_020" pos="0 0 0.014" quat="0.35355339059327373 0.6123724356957945 0.3535533905932737 -0.6123724356957946" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_021" pos="0 0 0.014" quat="0.3694622782708856 0.6029076421267909 0.36946227827088557 -0.602907642126791" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_022" pos="0 0 0.014" quat="0.3851179549580232 0.5930296457757824 0.38511795495802315 -0.5930296457757825" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_023" pos="0 0 0.014" quat="0.4005096910359036 0.582745216528051 0.4005096910359035 -0.5827452165280511" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_024" pos="0 0 0.014" quat="0.41562693777745346 0.5720614028176843 0.4156269377774534 -0.5720614028176844" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_025" pos="0 0 0.014" quat="0.43045933457687946 0.5609855267969309 0.4304593345768794 -0.560985526796931" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_026" pos="0 0 0.014" quat="0.44499671605031 0.5495251793179634 0.44499671605030994 -0.5495251793179634" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_027" pos="0 0 0.014" quat="0.4592291190026416 0.5376882147304864 0.45922911900264146 -0.5376882147304864" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_028" pos="0 0 0.014" quat="0.47314678925581505 0.5254827454987588 0.473146789255815 -0.5254827454987588" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_029" pos="0 0 0.014" quat="0.48674018833384214 0.5129171366417151 0.486740188333842 -0.5129171366417152" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_030" pos="0 0 0.014" quat="0.5000000000000001 0.4999999999999999 0.5 -0.5" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_031" pos="0 0 0.014" quat="0.5129171366417152 0.486740188333842 0.5129171366417151 -0.48674018833384214" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_032" pos="0 0 0.014" quat="0.5254827454987588 0.473146789255815 0.5254827454987588 -0.47314678925581505" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_033" pos="0 0 0.014" quat="0.5376882147304864 0.45922911900264146 0.5376882147304864 -0.4592291190026416" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_034" pos="0 0 0.014" quat="0.5495251793179634 0.44499671605030994 0.5495251793179634 -0.44499671605031" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_035" pos="0 0 0.014" quat="0.560985526796931 0.4304593345768794 0.5609855267969309 -0.43045933457687946" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_036" pos="0 0 0.014" quat="0.5720614028176844 0.4156269377774534 0.5720614028176843 -0.41562693777745346" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_037" pos="0 0 0.014" quat="0.582745216528051 0.4005096910359035 0.5827452165280509 -0.4005096910359036" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_038" pos="0 0 0.014" quat="0.5930296457757825 0.38511795495802315 0.5930296457757824 -0.3851179549580232" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_039" pos="0 0 0.014" quat="0.602907642126791 0.3694622782708855 0.6029076421267909 -0.36946227827088557" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_040" pos="0 0 0.014" quat="0.6123724356957946 0.35355339059327373 0.6123724356957945 -0.3535533905932738" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_041" pos="0 0 0.014" quat="0.6214175397860578 0.33740219508213526 0.6214175397860577 -0.3374021950821353" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_042" pos="0 0 0.014" quat="0.6300367553350505 0.32101976096010304 0.6300367553350504 -0.32101976096010304" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_043" pos="0 0 0.014" quat="0.6382241751629747 0.30441731592920374 0.6382241751629746 -0.3044173159292038" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_044" pos="0 0 0.014" quat="0.6459741880212511 0.2876062384759508 0.645974188021251 -0.28760623847595085" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_045" pos="0 0 0.014" quat="0.6532814824381883 0.27059805007309845 0.6532814824381882 -0.2705980500730985" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_046" pos="0 0 0.014" quat="0.6601410503592006 0.25340440728340036 0.6601410503592005 -0.2534044072834004" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_047" pos="0 0 0.014" quat="0.6665481905790779 0.2360370937707828 0.6665481905790778 -0.23603709377078286" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_048" pos="0 0 0.014" quat="0.6724985119639574 0.2185080122244105 0.6724985119639573 -0.21850801222441052" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_049" pos="0 0 0.014" quat="0.6779879364607869 0.20082917620117852 0.6779879364607868 -0.20082917620117854" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_050" pos="0 0 0.014" quat="0.6830127018922193 0.1830127018922194 0.6830127018922192 -0.18301270189221944" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_051" pos="0 0 0.014" quat="0.6875693645350206 0.16507079981907166 0.6875693645350205 -0.16507079981907166" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_052" pos="0 0 0.014" quat="0.6916548014802255 0.1470157664651985 0.6916548014802254 -0.14701576646519854" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_053" pos="0 0 0.014" quat="0.6952662127734243 0.1288599758485915 0.6952662127734242 -0.12885997584859152" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_054" pos="0 0 0.014" quat="0.6984011233337104 0.11061587104123714 0.6984011233337103 -0.11061587104123716" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_055" pos="0 0 0.014" quat="0.7010573846499779 0.0922959556412573 0.7010573846499778 -0.09229595564125731" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_056" pos="0 0 0.014" quat="0.7032331762534042 0.07391278520356681 0.7032331762534041 -0.07391278520356681" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_057" pos="0 0 0.014" quat="0.7049270069651074 0.055478958634923636 0.7049270069651072 -0.05547895863492364" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_058" pos="0 0 0.014" quat="0.7061377159181262 0.03700710955926806 0.7061377159181261 -0.037007109559268066" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_059" pos="0 0 0.014" quat="0.7068644733530208 0.018509897659266927 0.7068644733530207 -0.01850989765926693" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_060" pos="0 0 0.014" quat="0.7071067811865476 -0.0 0.7071067811865475 0.0" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_061" pos="0 0 0.014" quat="0.7068644733530208 -0.01850989765926677 0.7068644733530207 0.018509897659266774" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_062" pos="0 0 0.014" quat="0.7061377159181262 -0.0370071095592679 0.7061377159181261 0.037007109559267906" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_063" pos="0 0 0.014" quat="0.7049270069651074 -0.055478958634923636 0.7049270069651072 0.05547895863492364" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_064" pos="0 0 0.014" quat="0.7032331762534042 -0.07391278520356664 0.7032331762534041 0.07391278520356666" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_065" pos="0 0 0.014" quat="0.7010573846499779 -0.09229595564125714 0.7010573846499778 0.09229595564125716" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_066" pos="0 0 0.014" quat="0.6984011233337104 -0.11061587104123714 0.6984011233337103 0.11061587104123716" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_067" pos="0 0 0.014" quat="0.6952662127734243 -0.12885997584859135 0.6952662127734242 0.12885997584859138" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_068" pos="0 0 0.014" quat="0.6916548014802256 -0.14701576646519834 0.6916548014802255 0.14701576646519837" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_069" pos="0 0 0.014" quat="0.6875693645350206 -0.16507079981907166 0.6875693645350205 0.16507079981907166" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_070" pos="0 0 0.014" quat="0.6830127018922194 -0.18301270189221924 0.6830127018922193 0.18301270189221927" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_071" pos="0 0 0.014" quat="0.6779879364607869 -0.20082917620117835 0.6779879364607868 0.2008291762011784" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_072" pos="0 0 0.014" quat="0.6724985119639574 -0.2185080122244105 0.6724985119639573 0.21850801222441052" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_073" pos="0 0 0.014" quat="0.666548190579078 -0.23603709377078266 0.6665481905790779 0.2360370937707827" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_074" pos="0 0 0.014" quat="0.6601410503592007 -0.2534044072834002 0.6601410503592006 0.25340440728340025" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_075" pos="0 0 0.014" quat="0.6532814824381883 -0.27059805007309845 0.6532814824381882 0.2705980500730985" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_076" pos="0 0 0.014" quat="0.6459741880212511 -0.2876062384759507 0.6459741880212511 0.28760623847595074" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_077" pos="0 0 0.014" quat="0.6382241751629747 -0.30441731592920357 0.6382241751629746 0.3044173159292036" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_078" pos="0 0 0.014" quat="0.6300367553350505 -0.32101976096010304 0.6300367553350504 0.32101976096010304" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_079" pos="0 0 0.014" quat="0.621417539786058 -0.337402195082135 0.6214175397860578 0.33740219508213504" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_080" pos="0 0 0.014" quat="0.6123724356957946 -0.3535533905932736 0.6123724356957945 0.3535533905932737" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_081" pos="0 0 0.014" quat="0.602907642126791 -0.3694622782708855 0.6029076421267909 0.36946227827088557" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_082" pos="0 0 0.014" quat="0.5930296457757827 -0.385117954958023 0.5930296457757825 0.38511795495802303" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_083" pos="0 0 0.014" quat="0.5827452165280511 -0.40050969103590345 0.5827452165280511 0.4005096910359035" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_084" pos="0 0 0.014" quat="0.5720614028176844 -0.4156269377774534 0.5720614028176843 0.41562693777745346" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_085" pos="0 0 0.014" quat="0.5609855267969311 -0.43045933457687924 0.5609855267969311 0.4304593345768793" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_086" pos="0 0 0.014" quat="0.5495251793179635 -0.44499671605030977 0.5495251793179634 0.4449967160503098" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_087" pos="0 0 0.014" quat="0.5376882147304864 -0.45922911900264146 0.5376882147304864 0.4592291190026416" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_088" pos="0 0 0.014" quat="0.5254827454987591 -0.4731467892558148 0.525482745498759 0.47314678925581494" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_089" pos="0 0 0.014" quat="0.5129171366417153 -0.4867401883338419 0.5129171366417152 0.48674018833384197" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_090" pos="0 0 0.014" quat="0.5000000000000001 -0.4999999999999999 0.5 0.5" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_091" pos="0 0 0.014" quat="0.4867401883338423 -0.512917136641715 0.4867401883338422 0.5129171366417151" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_092" pos="0 0 0.014" quat="0.47314678925581516 -0.5254827454987587 0.47314678925581505 0.5254827454987588" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_093" pos="0 0 0.014" quat="0.4592291190026416 -0.5376882147304864 0.45922911900264146 0.5376882147304864" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_094" pos="0 0 0.014" quat="0.44499671605031016 -0.5495251793179632 0.4449967160503101 0.5495251793179633" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_095" pos="0 0 0.014" quat="0.4304593345768795 -0.5609855267969309 0.43045933457687946 0.5609855267969309" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_096" pos="0 0 0.014" quat="0.41562693777745346 -0.5720614028176843 0.4156269377774534 0.5720614028176844" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_097" pos="0 0 0.014" quat="0.40050969103590384 -0.5827452165280509 0.4005096910359038 0.5827452165280509" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_098" pos="0 0 0.014" quat="0.38511795495802326 -0.5930296457757823 0.3851179549580232 0.5930296457757824" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_099" pos="0 0 0.014" quat="0.3694622782708856 -0.6029076421267909 0.36946227827088557 0.602907642126791" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_100" pos="0 0 0.014" quat="0.353553390593274 -0.6123724356957944 0.35355339059327395 0.6123724356957945" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_101" pos="0 0 0.014" quat="0.33740219508213537 -0.6214175397860577 0.3374021950821353 0.6214175397860578" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_102" pos="0 0 0.014" quat="0.3210197609601031 -0.6300367553350504 0.32101976096010304 0.6300367553350504" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_103" pos="0 0 0.014" quat="0.30441731592920396 -0.6382241751629745 0.30441731592920396 0.6382241751629746" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_104" pos="0 0 0.014" quat="0.28760623847595085 -0.645974188021251 0.28760623847595085 0.6459741880212511" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_105" pos="0 0 0.014" quat="0.27059805007309856 -0.6532814824381882 0.2705980500730985 0.6532814824381883" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_106" pos="0 0 0.014" quat="0.2534044072834006 -0.6601410503592005 0.2534044072834006 0.6601410503592006" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_107" pos="0 0 0.014" quat="0.23603709377078289 -0.6665481905790778 0.23603709377078286 0.6665481905790779" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_108" pos="0 0 0.014" quat="0.21850801222441057 -0.6724985119639573 0.21850801222441055 0.6724985119639574" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_109" pos="0 0 0.014" quat="0.2008291762011787 -0.6779879364607868 0.20082917620117868 0.6779879364607868" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_110" pos="0 0 0.014" quat="0.18301270189221946 -0.6830127018922192 0.18301270189221944 0.6830127018922193" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_111" pos="0 0 0.014" quat="0.16507079981907175 -0.6875693645350205 0.16507079981907172 0.6875693645350206" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_112" pos="0 0 0.014" quat="0.14701576646519873 -0.6916548014802254 0.1470157664651987 0.6916548014802255" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_113" pos="0 0 0.014" quat="0.12885997584859157 -0.6952662127734242 0.12885997584859155 0.6952662127734243" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_114" pos="0 0 0.014" quat="0.1106158710412372 -0.6984011233337103 0.11061587104123717 0.6984011233337104" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_115" pos="0 0 0.014" quat="0.0922959556412575 -0.7010573846499778 0.09229595564125749 0.7010573846499779" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_116" pos="0 0 0.014" quat="0.07391278520356687 -0.7032331762534041 0.07391278520356685 0.7032331762534042" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_117" pos="0 0 0.014" quat="0.055478958634923685 -0.7049270069651072 0.05547895863492368 0.7049270069651074" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_118" pos="0 0 0.014" quat="0.03700710955926827 -0.7061377159181261 0.03700710955926826 0.7061377159181262" size="0.001" rgba="0 0 0 0" />
+              <site name="lidar_ray_119" pos="0 0 0.014" quat="0.018509897659266975 -0.7068644733530207 0.01850989765926697 0.7068644733530208" size="0.001" rgba="0 0 0 0" />
+            </body>
+            <body name="imu_link" pos="0 0 -0.16">
+              <inertial pos="0 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.03" diaginertia="4.5e-06 3.25e-06 3.25e-06" />
+              <geom size="0.015 0.015 0.01" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.1 0.7 0.8 1" />
+              <geom size="0.015 0.015 0.01" type="box" rgba="0.1 0.7 0.8 1" />
+              <site name="imu_site" size="0.005" rgba="0 0 0 0" />
+            </body>
+            <body name="front_left_wheel" pos="0.11 0.1875 -0.315">
+              <inertial pos="0 0 0" mass="0.25" diaginertia="0.00025 0.00025 0.00025" />
+              <joint name="front_left_wheel_joint" pos="0 0 0" axis="0 1 0" damping="0.05" frictionloss="0.01" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.04 0.04 0.04 1" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.04 0.04 0.04 1" />
+            </body>
+            <body name="front_right_wheel" pos="0.11 -0.1875 -0.315">
+              <inertial pos="0 0 0" mass="0.25" diaginertia="0.00025 0.00025 0.00025" />
+              <joint name="front_right_wheel_joint" pos="0 0 0" axis="0 1 0" damping="0.05" frictionloss="0.01" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.04 0.04 0.04 1" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.04 0.04 0.04 1" />
+            </body>
+            <body name="rear_left_wheel" pos="-0.11 0.1875 -0.315">
+              <inertial pos="0 0 0" mass="0.25" diaginertia="0.00025 0.00025 0.00025" />
+              <joint name="rear_left_wheel_joint" pos="0 0 0" axis="0 1 0" damping="0.05" frictionloss="0.01" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.04 0.04 0.04 1" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.04 0.04 0.04 1" />
+            </body>
+            <body name="rear_right_wheel" pos="-0.11 -0.1875 -0.315">
+              <inertial pos="0 0 0" mass="0.25" diaginertia="0.00025 0.00025 0.00025" />
+              <joint name="rear_right_wheel_joint" pos="0 0 0" axis="0 1 0" damping="0.05" frictionloss="0.01" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" group="1" density="0" rgba="0.04 0.04 0.04 1" />
+              <geom size="0.035 0.0125" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.04 0.04 0.04 1" />
+            </body>
+            <body name="camera_mast" pos="-0.1375 0 0.5">
+              <inertial pos="0 0 0" mass="0.4" diaginertia="0.00535417 0.00535417 4.16667e-05" />
+              <geom size="0.0125 0.0125 0.2" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.5 0.53 0.56 1" />
+              <geom size="0.0125 0.0125 0.2" type="box" rgba="0.5 0.53 0.56 1" />
+            </body>
+            <body name="depth_camera_link" pos="-0.1175 0 0.7">
+              <inertial pos="0 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.08" diaginertia="6e-05 5.81667e-05 1.01667e-05" />
+              <geom size="0.015 0.045 0.0125" type="box" contype="0" conaffinity="0" group="1" density="0" rgba="0.08 0.08 0.08 1" />
+              <geom size="0.015 0.045 0.0125" type="box" rgba="0.08 0.08 0.08 1" />
+              <camera name="depth_camera" pos="0.016 0 0" xyaxes="0 -1 0 0 0 1" fovy="65" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba="0.65 0.7 0.72 1" friction="1 0.01 0.001" />
+    <light name="key_light" pos="0 -1 4" dir="0 0 -1" directional="true" diffuse="0.7 0.7 0.7" ambient="0.18 0.18 0.18" specular="0.15 0.15 0.15" />
+    <light name="fill_light" pos="2 2 3" dir="-0.4 -0.4 -1" directional="true" diffuse="0.45 0.45 0.45" castshadow="false" />
+    <body name="desk_1" pos="1.25 0.9 0">
+      <geom name="desk_1_top" type="box" pos="0 0 0.725" size="0.6 0.3 0.025" rgba="0.65 0.42 0.22 1" friction="0.8 0.01 0.001" />
+      <geom name="desk_1_leg_0" type="box" pos="-0.53 -0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_1_leg_1" type="box" pos="-0.53 0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_1_leg_2" type="box" pos="0.53 -0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_1_leg_3" type="box" pos="0.53 0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+    </body>
+    <body name="desk_2" pos="1.25 -0.9 0">
+      <geom name="desk_2_top" type="box" pos="0 0 0.725" size="0.6 0.3 0.025" rgba="0.65 0.42 0.22 1" friction="0.8 0.01 0.001" />
+      <geom name="desk_2_leg_0" type="box" pos="-0.53 -0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_2_leg_1" type="box" pos="-0.53 0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_2_leg_2" type="box" pos="0.53 -0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+      <geom name="desk_2_leg_3" type="box" pos="0.53 0.23 0.35" size="0.025 0.025 0.35" rgba="0.25 0.28 0.31 1" />
+    </body>
+  </worldbody>
+  <option timestep="0.002" integrator="implicitfast" />
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.65 0.65 0.65" specular="0.15 0.15 0.15" />
+  </visual>
+  <sensor>
+    <rangefinder name="lidar_ray_000" site="lidar_ray_000" cutoff="8" />
+    <rangefinder name="lidar_ray_001" site="lidar_ray_001" cutoff="8" />
+    <rangefinder name="lidar_ray_002" site="lidar_ray_002" cutoff="8" />
+    <rangefinder name="lidar_ray_003" site="lidar_ray_003" cutoff="8" />
+    <rangefinder name="lidar_ray_004" site="lidar_ray_004" cutoff="8" />
+    <rangefinder name="lidar_ray_005" site="lidar_ray_005" cutoff="8" />
+    <rangefinder name="lidar_ray_006" site="lidar_ray_006" cutoff="8" />
+    <rangefinder name="lidar_ray_007" site="lidar_ray_007" cutoff="8" />
+    <rangefinder name="lidar_ray_008" site="lidar_ray_008" cutoff="8" />
+    <rangefinder name="lidar_ray_009" site="lidar_ray_009" cutoff="8" />
+    <rangefinder name="lidar_ray_010" site="lidar_ray_010" cutoff="8" />
+    <rangefinder name="lidar_ray_011" site="lidar_ray_011" cutoff="8" />
+    <rangefinder name="lidar_ray_012" site="lidar_ray_012" cutoff="8" />
+    <rangefinder name="lidar_ray_013" site="lidar_ray_013" cutoff="8" />
+    <rangefinder name="lidar_ray_014" site="lidar_ray_014" cutoff="8" />
+    <rangefinder name="lidar_ray_015" site="lidar_ray_015" cutoff="8" />
+    <rangefinder name="lidar_ray_016" site="lidar_ray_016" cutoff="8" />
+    <rangefinder name="lidar_ray_017" site="lidar_ray_017" cutoff="8" />
+    <rangefinder name="lidar_ray_018" site="lidar_ray_018" cutoff="8" />
+    <rangefinder name="lidar_ray_019" site="lidar_ray_019" cutoff="8" />
+    <rangefinder name="lidar_ray_020" site="lidar_ray_020" cutoff="8" />
+    <rangefinder name="lidar_ray_021" site="lidar_ray_021" cutoff="8" />
+    <rangefinder name="lidar_ray_022" site="lidar_ray_022" cutoff="8" />
+    <rangefinder name="lidar_ray_023" site="lidar_ray_023" cutoff="8" />
+    <rangefinder name="lidar_ray_024" site="lidar_ray_024" cutoff="8" />
+    <rangefinder name="lidar_ray_025" site="lidar_ray_025" cutoff="8" />
+    <rangefinder name="lidar_ray_026" site="lidar_ray_026" cutoff="8" />
+    <rangefinder name="lidar_ray_027" site="lidar_ray_027" cutoff="8" />
+    <rangefinder name="lidar_ray_028" site="lidar_ray_028" cutoff="8" />
+    <rangefinder name="lidar_ray_029" site="lidar_ray_029" cutoff="8" />
+    <rangefinder name="lidar_ray_030" site="lidar_ray_030" cutoff="8" />
+    <rangefinder name="lidar_ray_031" site="lidar_ray_031" cutoff="8" />
+    <rangefinder name="lidar_ray_032" site="lidar_ray_032" cutoff="8" />
+    <rangefinder name="lidar_ray_033" site="lidar_ray_033" cutoff="8" />
+    <rangefinder name="lidar_ray_034" site="lidar_ray_034" cutoff="8" />
+    <rangefinder name="lidar_ray_035" site="lidar_ray_035" cutoff="8" />
+    <rangefinder name="lidar_ray_036" site="lidar_ray_036" cutoff="8" />
+    <rangefinder name="lidar_ray_037" site="lidar_ray_037" cutoff="8" />
+    <rangefinder name="lidar_ray_038" site="lidar_ray_038" cutoff="8" />
+    <rangefinder name="lidar_ray_039" site="lidar_ray_039" cutoff="8" />
+    <rangefinder name="lidar_ray_040" site="lidar_ray_040" cutoff="8" />
+    <rangefinder name="lidar_ray_041" site="lidar_ray_041" cutoff="8" />
+    <rangefinder name="lidar_ray_042" site="lidar_ray_042" cutoff="8" />
+    <rangefinder name="lidar_ray_043" site="lidar_ray_043" cutoff="8" />
+    <rangefinder name="lidar_ray_044" site="lidar_ray_044" cutoff="8" />
+    <rangefinder name="lidar_ray_045" site="lidar_ray_045" cutoff="8" />
+    <rangefinder name="lidar_ray_046" site="lidar_ray_046" cutoff="8" />
+    <rangefinder name="lidar_ray_047" site="lidar_ray_047" cutoff="8" />
+    <rangefinder name="lidar_ray_048" site="lidar_ray_048" cutoff="8" />
+    <rangefinder name="lidar_ray_049" site="lidar_ray_049" cutoff="8" />
+    <rangefinder name="lidar_ray_050" site="lidar_ray_050" cutoff="8" />
+    <rangefinder name="lidar_ray_051" site="lidar_ray_051" cutoff="8" />
+    <rangefinder name="lidar_ray_052" site="lidar_ray_052" cutoff="8" />
+    <rangefinder name="lidar_ray_053" site="lidar_ray_053" cutoff="8" />
+    <rangefinder name="lidar_ray_054" site="lidar_ray_054" cutoff="8" />
+    <rangefinder name="lidar_ray_055" site="lidar_ray_055" cutoff="8" />
+    <rangefinder name="lidar_ray_056" site="lidar_ray_056" cutoff="8" />
+    <rangefinder name="lidar_ray_057" site="lidar_ray_057" cutoff="8" />
+    <rangefinder name="lidar_ray_058" site="lidar_ray_058" cutoff="8" />
+    <rangefinder name="lidar_ray_059" site="lidar_ray_059" cutoff="8" />
+    <rangefinder name="lidar_ray_060" site="lidar_ray_060" cutoff="8" />
+    <rangefinder name="lidar_ray_061" site="lidar_ray_061" cutoff="8" />
+    <rangefinder name="lidar_ray_062" site="lidar_ray_062" cutoff="8" />
+    <rangefinder name="lidar_ray_063" site="lidar_ray_063" cutoff="8" />
+    <rangefinder name="lidar_ray_064" site="lidar_ray_064" cutoff="8" />
+    <rangefinder name="lidar_ray_065" site="lidar_ray_065" cutoff="8" />
+    <rangefinder name="lidar_ray_066" site="lidar_ray_066" cutoff="8" />
+    <rangefinder name="lidar_ray_067" site="lidar_ray_067" cutoff="8" />
+    <rangefinder name="lidar_ray_068" site="lidar_ray_068" cutoff="8" />
+    <rangefinder name="lidar_ray_069" site="lidar_ray_069" cutoff="8" />
+    <rangefinder name="lidar_ray_070" site="lidar_ray_070" cutoff="8" />
+    <rangefinder name="lidar_ray_071" site="lidar_ray_071" cutoff="8" />
+    <rangefinder name="lidar_ray_072" site="lidar_ray_072" cutoff="8" />
+    <rangefinder name="lidar_ray_073" site="lidar_ray_073" cutoff="8" />
+    <rangefinder name="lidar_ray_074" site="lidar_ray_074" cutoff="8" />
+    <rangefinder name="lidar_ray_075" site="lidar_ray_075" cutoff="8" />
+    <rangefinder name="lidar_ray_076" site="lidar_ray_076" cutoff="8" />
+    <rangefinder name="lidar_ray_077" site="lidar_ray_077" cutoff="8" />
+    <rangefinder name="lidar_ray_078" site="lidar_ray_078" cutoff="8" />
+    <rangefinder name="lidar_ray_079" site="lidar_ray_079" cutoff="8" />
+    <rangefinder name="lidar_ray_080" site="lidar_ray_080" cutoff="8" />
+    <rangefinder name="lidar_ray_081" site="lidar_ray_081" cutoff="8" />
+    <rangefinder name="lidar_ray_082" site="lidar_ray_082" cutoff="8" />
+    <rangefinder name="lidar_ray_083" site="lidar_ray_083" cutoff="8" />
+    <rangefinder name="lidar_ray_084" site="lidar_ray_084" cutoff="8" />
+    <rangefinder name="lidar_ray_085" site="lidar_ray_085" cutoff="8" />
+    <rangefinder name="lidar_ray_086" site="lidar_ray_086" cutoff="8" />
+    <rangefinder name="lidar_ray_087" site="lidar_ray_087" cutoff="8" />
+    <rangefinder name="lidar_ray_088" site="lidar_ray_088" cutoff="8" />
+    <rangefinder name="lidar_ray_089" site="lidar_ray_089" cutoff="8" />
+    <rangefinder name="lidar_ray_090" site="lidar_ray_090" cutoff="8" />
+    <rangefinder name="lidar_ray_091" site="lidar_ray_091" cutoff="8" />
+    <rangefinder name="lidar_ray_092" site="lidar_ray_092" cutoff="8" />
+    <rangefinder name="lidar_ray_093" site="lidar_ray_093" cutoff="8" />
+    <rangefinder name="lidar_ray_094" site="lidar_ray_094" cutoff="8" />
+    <rangefinder name="lidar_ray_095" site="lidar_ray_095" cutoff="8" />
+    <rangefinder name="lidar_ray_096" site="lidar_ray_096" cutoff="8" />
+    <rangefinder name="lidar_ray_097" site="lidar_ray_097" cutoff="8" />
+    <rangefinder name="lidar_ray_098" site="lidar_ray_098" cutoff="8" />
+    <rangefinder name="lidar_ray_099" site="lidar_ray_099" cutoff="8" />
+    <rangefinder name="lidar_ray_100" site="lidar_ray_100" cutoff="8" />
+    <rangefinder name="lidar_ray_101" site="lidar_ray_101" cutoff="8" />
+    <rangefinder name="lidar_ray_102" site="lidar_ray_102" cutoff="8" />
+    <rangefinder name="lidar_ray_103" site="lidar_ray_103" cutoff="8" />
+    <rangefinder name="lidar_ray_104" site="lidar_ray_104" cutoff="8" />
+    <rangefinder name="lidar_ray_105" site="lidar_ray_105" cutoff="8" />
+    <rangefinder name="lidar_ray_106" site="lidar_ray_106" cutoff="8" />
+    <rangefinder name="lidar_ray_107" site="lidar_ray_107" cutoff="8" />
+    <rangefinder name="lidar_ray_108" site="lidar_ray_108" cutoff="8" />
+    <rangefinder name="lidar_ray_109" site="lidar_ray_109" cutoff="8" />
+    <rangefinder name="lidar_ray_110" site="lidar_ray_110" cutoff="8" />
+    <rangefinder name="lidar_ray_111" site="lidar_ray_111" cutoff="8" />
+    <rangefinder name="lidar_ray_112" site="lidar_ray_112" cutoff="8" />
+    <rangefinder name="lidar_ray_113" site="lidar_ray_113" cutoff="8" />
+    <rangefinder name="lidar_ray_114" site="lidar_ray_114" cutoff="8" />
+    <rangefinder name="lidar_ray_115" site="lidar_ray_115" cutoff="8" />
+    <rangefinder name="lidar_ray_116" site="lidar_ray_116" cutoff="8" />
+    <rangefinder name="lidar_ray_117" site="lidar_ray_117" cutoff="8" />
+    <rangefinder name="lidar_ray_118" site="lidar_ray_118" cutoff="8" />
+    <rangefinder name="lidar_ray_119" site="lidar_ray_119" cutoff="8" />
+    <gyro name="imu_gyro" site="imu_site" />
+    <accelerometer name="imu_accel" site="imu_site" />
+  </sensor>
+  <actuator>
+    <position name="shoulder_pan_servo" joint="shoulder_pan" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <position name="shoulder_lift_servo" joint="shoulder_lift" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <position name="elbow_flex_servo" joint="elbow_flex" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <position name="wrist_flex_servo" joint="wrist_flex" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <position name="wrist_roll_servo" joint="wrist_roll" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <position name="gripper_servo" joint="gripper" kp="80" kv="4" forcerange="-2.94 2.94" />
+    <velocity name="front_left_drive" joint="front_left_wheel_joint" kv="0.5" forcerange="-2 2" />
+    <velocity name="front_right_drive" joint="front_right_wheel_joint" kv="0.5" forcerange="-2 2" />
+    <velocity name="rear_left_drive" joint="rear_left_wheel_joint" kv="0.5" forcerange="-2 2" />
+    <velocity name="rear_right_drive" joint="rear_right_wheel_joint" kv="0.5" forcerange="-2 2" />
+  </actuator>
+</mujoco>
