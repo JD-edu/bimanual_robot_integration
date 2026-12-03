@@ -5,3 +5,4 @@ bimanual_ws/vendor/
 .venv_ros/
 __pycache__/
 *.pyc
+*.zip
