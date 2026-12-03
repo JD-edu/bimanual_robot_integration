@@ -1,0 +1,6 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: so101_description
+    relative_path: urdf/mobile_so101.urdf
+  srdf:
+    relative_path: config/mobile_so101.srdf

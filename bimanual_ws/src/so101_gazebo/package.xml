@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_gazebo</name>
+  <version>0.0.1</version>
+  <description>Gazebo Sim launch and teaching world for the mobile SO101 robot.</description>
+  <maintainer email="maintainer@example.com">SO101 course maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>so101_description</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

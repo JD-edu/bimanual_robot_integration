@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_description</name>
+  <version>0.0.1</version>
+  <description>Gazebo-ready mobile SO101 URDF and mesh assets.</description>
+  <maintainer email="maintainer@example.com">SO101 course maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+    <gazebo_ros gazebo_model_path="${prefix}/../"/>
+  </export>
+</package>

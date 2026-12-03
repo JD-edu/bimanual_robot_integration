@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_interfaces</name>
+  <version>0.0.1</version>
+  <description>Shared ROS 2 topic, action, and TF contract for the mobile SO101 lessons.</description>
+  <maintainer email="maintainer@example.com">SO101 course maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

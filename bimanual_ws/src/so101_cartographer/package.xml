@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>so101_cartographer</name>
+  <version>0.0.1</version>
+  <description>Cartographer mapping and RViz for the mobile SO101.</description>
+  <maintainer email="maintainer@example.com">SO101 course maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>so101_gazebo</exec_depend>
+  <exec_depend>cartographer_ros</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

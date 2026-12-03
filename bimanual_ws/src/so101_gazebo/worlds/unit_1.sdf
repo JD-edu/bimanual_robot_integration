@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="unit_1">
+    <physics name="default" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- Unit 3: enable the simulated LiDAR. -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><diffuse>0.72 0.75 0.78 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Unit 3: room boundaries make the Cartographer map finite. -->
+    <model name="mapping_room">
+      <static>true</static>
+      <link name="walls">
+        <collision name="north_collision"><pose>0 3.5 0.5 0 0 0</pose><geometry><box><size>7 0.12 1</size></box></geometry></collision>
+        <visual name="north_visual"><pose>0 3.5 0.5 0 0 0</pose><geometry><box><size>7 0.12 1</size></box></geometry></visual>
+        <collision name="south_collision"><pose>0 -3.5 0.5 0 0 0</pose><geometry><box><size>7 0.12 1</size></box></geometry></collision>
+        <visual name="south_visual"><pose>0 -3.5 0.5 0 0 0</pose><geometry><box><size>7 0.12 1</size></box></geometry></visual>
+        <collision name="east_collision"><pose>3.5 0 0.5 0 0 0</pose><geometry><box><size>0.12 7 1</size></box></geometry></collision>
+        <visual name="east_visual"><pose>3.5 0 0.5 0 0 0</pose><geometry><box><size>0.12 7 1</size></box></geometry></visual>
+        <collision name="west_collision"><pose>-3.5 0 0.5 0 0 0</pose><geometry><box><size>0.12 7 1</size></box></geometry></collision>
+        <visual name="west_visual"><pose>-3.5 0 0.5 0 0 0</pose><geometry><box><size>0.12 7 1</size></box></geometry></visual>
+      </link>
+    </model>
+    <!-- Unit 3: three desks with tabletops and supports visible to the low LiDAR. -->
+    <model name="desk_1">
+      <static>true</static><pose>1.7 1.2 0 0 0 0</pose>
+      <link name="desk">
+        <collision name="top_collision"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry></collision>
+        <visual name="top_visual"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry><material><diffuse>0.55 0.35 0.2 1</diffuse></material></visual>
+        <collision name="left_collision"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="left_visual"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+        <collision name="right_collision"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="right_visual"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+      </link>
+    </model>
+    <model name="desk_2">
+      <static>true</static><pose>-1.7 1.2 0 0 0 1.57</pose>
+      <link name="desk">
+        <collision name="top_collision"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry></collision>
+        <visual name="top_visual"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry><material><diffuse>0.55 0.35 0.2 1</diffuse></material></visual>
+        <collision name="left_collision"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="left_visual"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+        <collision name="right_collision"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="right_visual"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+      </link>
+    </model>
+    <model name="desk_3">
+      <static>true</static><pose>1.4 -1.5 0 0 0 0.5</pose>
+      <link name="desk">
+        <collision name="top_collision"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry></collision>
+        <visual name="top_visual"><pose>0 0 0.72 0 0 0</pose><geometry><box><size>1.1 0.7 0.05</size></box></geometry><material><diffuse>0.55 0.35 0.2 1</diffuse></material></visual>
+        <collision name="left_collision"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="left_visual"><pose>0 0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+        <collision name="right_collision"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></collision>
+        <visual name="right_visual"><pose>0 -0.26 0.35 0 0 0</pose><geometry><box><size>0.9 0.06 0.7</size></box></geometry></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

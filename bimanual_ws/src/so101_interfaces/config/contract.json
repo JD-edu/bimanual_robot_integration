@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "robot": "mobile_so101",
+  "ros_distro": "jazzy",
+  "conventions": {
+    "coordinates": "REP-103: x forward, y left, z up; SI units",
+    "simulated_clock": "All Gazebo nodes set use_sim_time=true; /clock comes from ros_gz_bridge.",
+    "frame_authority": "Each TF edge has exactly one publisher. Do not publish map->odom from SLAM and localization simultaneously.",
+    "drivetrain": "Four wheels driven as left and right pairs (skid steer); only linear.x and angular.z are commanded."
+  },
+  "topics": [
+    {"name": "/clock", "type": "rosgraph_msgs/msg/Clock", "owner": "so101_gazebo via ros_gz_bridge", "unit": 1},
+    {"name": "/tf", "type": "tf2_msgs/msg/TFMessage", "owner": "robot_state_publisher and dynamic frame authorities", "unit": 1},
+    {"name": "/tf_static", "type": "tf2_msgs/msg/TFMessage", "owner": "robot_state_publisher", "unit": 1},
+    {"name": "/cmd_vel", "type": "geometry_msgs/msg/Twist", "owner": "so101_teleop during mapping; so101_navigation during navigation", "unit": 2},
+    {"name": "/odom", "type": "nav_msgs/msg/Odometry", "owner": "so101_gazebo via ros_gz_bridge", "unit": 2},
+    {"name": "/joint_states", "type": "sensor_msgs/msg/JointState", "owner": "so101_gazebo via ros_gz_bridge", "unit": 2},
+    {"name": "/scan", "type": "sensor_msgs/msg/LaserScan", "owner": "so101_gazebo via ros_gz_bridge", "unit": 3},
+    {"name": "/imu/data", "type": "sensor_msgs/msg/Imu", "owner": "so101_sensors", "unit": 3},
+    {"name": "/map", "type": "nav_msgs/msg/OccupancyGrid", "owner": "so101_cartographer during mapping; map_server during navigation", "unit": 3},
+    {"name": "/arm_controller/joint_trajectory", "type": "trajectory_msgs/msg/JointTrajectory", "owner": "so101_arm_control; future IL policy sends commands", "unit": 4},
+    {"name": "/gripper_controller/joint_trajectory", "type": "trajectory_msgs/msg/JointTrajectory", "owner": "so101_arm_control; future IL policy sends commands", "unit": 4},
+    {"name": "/camera/color/image_raw", "type": "sensor_msgs/msg/Image", "owner": "so101_sensors", "unit": 8},
+    {"name": "/camera/depth/image_raw", "type": "sensor_msgs/msg/Image", "owner": "so101_sensors", "unit": 8},
+    {"name": "/camera/depth/camera_info", "type": "sensor_msgs/msg/CameraInfo", "owner": "so101_sensors", "unit": 8},
+    {"name": "/perception/red_target/point", "type": "geometry_msgs/msg/PointStamped", "owner": "so101_perception", "unit": 8},
+    {"name": "/perception/red_target/found", "type": "std_msgs/msg/Bool", "owner": "so101_perception", "unit": 8},
+    {"name": "/il/demo_command", "type": "sensor_msgs/msg/JointState", "owner": "so101_il demonstrator", "unit": 9}
+  ],
+  "actions": [
+    {"name": "/arm_controller/follow_joint_trajectory", "type": "control_msgs/action/FollowJointTrajectory", "owner": "so101_arm_control", "unit": 4},
+    {"name": "/gripper_controller/follow_joint_trajectory", "type": "control_msgs/action/FollowJointTrajectory", "owner": "so101_arm_control", "unit": 4},
+    {"name": "/move_action", "type": "moveit_msgs/action/MoveGroup", "owner": "so101_arm_moveit", "unit": 5},
+    {"name": "/navigate_to_pose", "type": "nav2_msgs/action/NavigateToPose", "owner": "so101_navigation", "unit": 3},
+    {"name": "/follow_waypoints", "type": "nav2_msgs/action/FollowWaypoints", "owner": "so101_navigation", "unit": 6}
+  ],
+  "transforms": [
+    {"parent": "map", "child": "odom", "owner": "so101_cartographer during mapping; AMCL during navigation"},
+    {"parent": "odom", "child": "base_footprint", "owner": "so101_gazebo via ros_gz_bridge"},
+    {"parent": "base_footprint", "child": "base_link", "owner": "robot_state_publisher"},
+    {"parent": "base_link", "child": "chassis", "owner": "robot_state_publisher"},
+    {"parent": "chassis", "child": "arm_base_link", "owner": "robot_state_publisher"},
+    {"parent": "chassis", "child": "lidar_link", "owner": "robot_state_publisher"},
+    {"parent": "chassis", "child": "imu_link", "owner": "robot_state_publisher"},
+    {"parent": "chassis", "child": "depth_camera_link", "owner": "robot_state_publisher"},
+    {"parent": "depth_camera_link", "child": "depth_camera_optical_frame", "owner": "robot_state_publisher"},
+    {"parent": "arm_base_link", "child": "shoulder_link", "owner": "robot_state_publisher"},
+    {"parent": "shoulder_link", "child": "upper_arm_link", "owner": "robot_state_publisher"},
+    {"parent": "upper_arm_link", "child": "lower_arm_link", "owner": "robot_state_publisher"},
+    {"parent": "lower_arm_link", "child": "wrist_link", "owner": "robot_state_publisher"},
+    {"parent": "wrist_link", "child": "gripper_link", "owner": "robot_state_publisher"},
+    {"parent": "gripper_link", "child": "gripper_frame_link", "owner": "robot_state_publisher"},
+    {"parent": "gripper_link", "child": "wrist_camera_link", "owner": "robot_state_publisher"}
+  ]
+}
